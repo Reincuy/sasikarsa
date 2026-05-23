@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasi Karsa - Cek Status Pesanan</title>
+    <!-- Tailwind CSS v4 Play CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-amber-50/30 text-gray-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-amber-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-wide text-amber-100">Sasi Karsa</a>
+            <div class="space-x-6 font-medium">
+                <a href="index.html" class="hover:text-amber-200 transition">Beranda</a>
+                <a href="pemesanan.html" class="hover:text-amber-200 transition">Pesan Custom</a>
+                <a href="status.html" class="text-amber-200 border-b-2 border-amber-200 pb-1">Cek Status</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-12 min-h-[70vh]">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-extrabold text-amber-900">Pelacakan Pesanan Digital</h1>
+            <p class="text-gray-600 mt-2">Pantau proses pembuatan kain kustomisasi Sasirangan Anda secara berkala</p>
+        </div>
+
+        <!-- AREA JIKA BELUM ADA PESANAN -->
+        <div id="noOrderContainer" class="bg-white p-8 rounded-2xl shadow-sm border border-amber-100 text-center space-y-4 hidden">
+            <div class="text-5xl">📦</div>
+            <h2 class="text-xl font-bold text-amber-950">Belum Ada Pesanan yang Aktif</h2>
+            <p class="text-gray-500 max-w-md mx-auto text-sm">
+                Kamu belum membuat konfigurasi kain di Studio Kustomisasi Digital. Yuk, buat desain perdanamu sekarang!
+            </p>
+            <a href="pemesanan.html" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-xs transition inline-block text-sm">
+                Mulai Desain Kain
+            </a>
+        </div>
+
+        <!-- CONTAINER UTAMA DAFTAR KARTU PESANAN -->
+        <div id="orderListContainer" class="space-y-10">
+            <!-- Kartu pesanan akan di-render otomatis oleh JavaScript di sini -->
+        </div>
+
+        <!-- Tombol Reset Semua Data Riwayat -->
+        <div id="resetButtonContainer" class="text-center mt-12 hidden">
+            <button onclick="hapusSemuaRiwayat()" class="text-xs text-red-600/70 hover:text-red-600 transition underline cursor-pointer">
+                Hapus seluruh data riwayat pesanan (Reset Aplikasi)
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-amber-950 text-amber-200/70 py-6 text-center text-sm mt-20">
+        <p>&copy; 2026 Sasi Karsa - Pelestarian Budaya Kalimantan Selatan Berbasis Teknologi Digital.</p>
+    </footer>
+
+    <!-- Skrip Dinamisasi Multi-Card Rendering + Live Image Preview -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const noOrderContainer = document.getElementById('noOrderContainer');
+            const orderListContainer = document.getElementById('orderListContainer');
+            const resetButtonContainer = document.getElementById('resetButtonContainer');
+            
+            // Ambil data array pesanan dari localStorage
+            const daftarPesanan = JSON.parse(localStorage.getItem('daftarPesananSasiKarsa')) || [];
+
+            if (daftarPesanan.length > 0) {
+                noOrderContainer.classList.add('hidden');
+                resetButtonContainer.classList.remove('hidden');
+                orderListContainer.innerHTML = ''; 
+
+                daftarPesanan.forEach((pesanan) => {
+                    
+                    // Logika penentuan opasitas gambar preview (jika tidak pakai motif, sembunyikan gambarnya)
+                    const opacityAtas = pesanan.motifAtasValue ? 'opacity-100' : 'opacity-0';
+                    const opacityBawah = pesanan.motifBawahValue ? 'opacity-100' : 'opacity-0';
+                    
+                    // URL path gambar diambil berdasarkan value yang dikirim dari form pemesanan
+                    const srcAtas = pesanan.motifAtasValue ? `previewa/${pesanan.motifAtasValue}.png` : '';
+                    const srcBawah = pesanan.motifBawahValue ? `previewb/${pesanan.motifBawahValue}.png` : '';
+
+                    const cardHTML = `
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-amber-100 grid grid-cols-1 md:grid-cols-12 gap-6 items-center transition hover:shadow-md">
+                            
+                            <!-- Mini Preview Visual Kain Berwarna & Bergambar (SAMA SEPERTI HALAMAN PEMESANAN) -->
+                            <div class="md:col-span-4 space-y-2">
+                                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Preview Desain</p>
+                                <div class="w-full aspect-[3/4] rounded-xl border border-amber-200 relative overflow-hidden shadow-inner flex flex-col justify-between ${pesanan.colorClass} transition-colors duration-300">
+                                    
+                                    <!-- Lapisan Gambar Motif Atas -->
+                                    <div class="absolute top-0 left-0 w-full h-1/2 transition-all duration-300 ${opacityAtas} z-20">
+                                        <img src="${srcAtas}" alt="Motif Atas" class="w-full h-full object-cover">
+                                    </div>
+
+                                    <!-- Watermark Tengah -->
+                                    <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none z-10">
+                                        <span class="text-[9px] font-bold tracking-widest text-gray-800 uppercase">Sasi Karsa</span>
+                                    </div>
+
+                                    <!-- Lapisan Gambar Motif Bawah -->
+                                    <div class="absolute bottom-0 left-0 w-full h-1/2 transition-all duration-300 ${opacityBawah} z-20">
+                                        <img src="${srcBawah}" alt="Motif Bawah" class="w-full h-full object-cover">
+                                    </div>
+                                    
+                                </div>
+                            </div>
+
+                            <!-- Detail Informasi Pemesanan -->
+                            <div class="md:col-span-8 space-y-4">
+                                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-gray-100 pb-3">
+                                    <div>
+                                        <span class="text-xs font-bold text-gray-400 uppercase">ID PESANAN</span>
+                                        <h2 class="text-lg font-black text-amber-800">${pesanan.idPesanan}</h2>
+                                    </div>
+                                    <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full text-xs font-bold border border-amber-200 shadow-2xs animate-pulse">
+                                        ⏳ Diproses Pengrajin
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <p class="text-xs text-gray-400 font-medium">Nama Pemesan</p>
+                                        <p class="font-bold text-gray-800">${pesanan.nama}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 font-medium">Tanggal Pengajuan</p>
+                                        <p class="font-bold text-gray-800">${pesanan.tanggal}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 font-medium">Warna Dasar Rona</p>
+                                        <p class="font-bold text-gray-800">${pesanan.rona}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 font-medium">Total Tagihan</p>
+                                        <p class="font-bold text-amber-700 font-mono text-base">${pesanan.harga}</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100/40 text-xs space-y-1">
+                                    <p class="text-gray-700"><strong>Motif Atas:</strong> <span>${pesanan.motifAtasText}</span></p>
+                                    <p class="text-gray-700"><strong>Motif Bawah:</strong> <span>${pesanan.motifBawahText}</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    orderListContainer.innerHTML += cardHTML;
+                });
+
+            } else {
+                noOrderContainer.classList.remove('hidden');
+                resetButtonContainer.classList.add('hidden');
+            }
+        });
+
+        // Fungsi reset aplikasi untuk menghapus seluruh array daftar pesanan
+        function hapusSemuaRiwayat() {
+            if (confirm("Apakah Anda yakin ingin menghapus seluruh daftar riwayat pesanan di perangkat ini?")) {
+                localStorage.removeItem('daftarPesananSasiKarsa');
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

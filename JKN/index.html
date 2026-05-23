@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasi Karsa - Beranda</title>
+    <!-- Tailwind CSS v4 Play CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-amber-50/30 text-gray-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-amber-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-wide text-amber-100">Sasi Karsa</a>
+            <div class="space-x-6 font-medium">
+                <a href="index.html" class="text-amber-200 border-b-2 border-amber-200 pb-1">Beranda</a>
+                <a href="pemesanan.html" class="hover:text-amber-200 transition">Pesan Custom</a>
+                <a href="status.html" class="hover:text-amber-200 transition">Cek Status</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="bg-gradient-to-r from-amber-700/70 to-amber-900 text-white py-20 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <img src="images/sasikarsa.png" alt="Sasi Karsa Banner" class="w-full max-w-3xl mx-auto rounded-2xl shadow-lg mb-8 border-2 border-amber-800/80">
+            
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">Transformasi Industri Kreatif Sasirangan</h1>
+            <p class="text-lg md:text-xl text-amber-100 mb-8 max-w-2xl mx-auto">
+                Lestarikan warisan budaya Kalimantan Selatan dengan sentuhan desain digital interaktif buatan Anda sendiri.
+            </p>
+            <a href="pemesanan.html" class="bg-amber-500 hover:bg-amber-600 text-amber-950 font-bold px-8 py-3 rounded-lg shadow-lg transition transform hover:-translate-y-0.5 inline-block">
+                Mulai Desain Custom Sekarang
+            </a>
+        </div>
+    </header>
+
+    <!-- Section Ragam Motif (Dengan Fitur Cari & Filter) -->
+    <section class="max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-amber-900">Ragam Motif Khas Sasirangan</h2>
+            <p class="text-gray-600 mt-2">Mengenal nilai kearifan lokal di balik keindahan kain tradisional</p>
+        </div>
+
+        <!-- Kontrol Pencarian & Filter -->
+        <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-10 max-w-4xl mx-auto">
+            <input type="text" id="searchInput" placeholder="Cari nama motif..." class="w-full md:w-64 px-4 py-2 rounded-lg border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white shadow-sm">
+            
+            <div class="flex flex-wrap gap-2 justify-center" id="filterContainer">
+                <button onclick="filterMotif('semua', this)" class="filter-btn active bg-amber-700 text-white px-4 py-1.5 rounded-full text-sm font-medium transition cursor-pointer">Semua</button>
+                <button onclick="filterMotif('tradisional', this)" class="filter-btn bg-white text-amber-800 border border-amber-200 hover:bg-amber-100 px-4 py-1.5 rounded-full text-sm font-medium transition cursor-pointer">Leluhur/Khusus</button>
+                <button onclick="filterMotif('alam', this)" class="filter-btn bg-white text-amber-800 border border-amber-200 hover:bg-amber-100 px-4 py-1.5 rounded-full text-sm font-medium transition cursor-pointer">Alam & Flora</button>
+                <button onclick="filterMotif('variasi', this)" class="filter-btn bg-white text-amber-800 border border-amber-200 hover:bg-amber-100 px-4 py-1.5 rounded-full text-sm font-medium transition cursor-pointer">Modifikasi</button>
+            </div>
+        </div>
+        
+        <!-- Grid Kontainer Kartu Motif -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 shadow-2xs" id="motifGrid">
+            
+            <!-- 1. Gigi Haruan -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="gigi haruan">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/gigiharuan.png" alt="Motif Gigi Haruan" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Gigi Haruan</h3>
+                <p class="text-gray-600 text-sm">Mengambil filosofi ketajaman pikiran dan ketahanan hidup seperti ikan haruan (gabus) khas rawa Kalimantan.</p>
+            </div>
+
+            <!-- 2. Bayam Raja -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="tradisional" data-nama="bayam raja">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/bayamraja.png" alt="Motif Bayam Raja" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Bayam Raja</h3>
+                <p class="text-gray-600 text-sm">Melambangkan martabat, keluhuran, dan kedudukan yang tinggi serta dihormati di tengah masyarakat.</p>
+            </div>
+
+            <!-- 3. Kambang Sakaki -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="kambang sakaki">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kambangsakaki.png" alt="Motif Kambang Sakaki" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kambang Sakaki</h3>
+                <p class="text-gray-600 text-sm">Simbol keindahan, keharmonisan ikatan keluarga, dan hubungan sosial masyarakat Banjar yang erat.</p>
+            </div>
+
+            <!-- 4. Hiris Pudak -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="hiris pudak">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/hirispudak.png" alt="Motif Hiris Pudak" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Hiris Pudak</h3>
+                <p class="text-gray-600 text-sm">Terinspirasi dari irisan daun pandan wangi, melambangkan keharuman nama, kesucian akhlak, kepatuhan, serta pola hidup hemat.</p>
+            </div>
+
+            <!-- 5. Kembang Kacang -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="kembang kacang">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kembangkacang.png" alt="Motif Kembang Kacang" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kembang Kacang</h3>
+                <p class="text-gray-600 text-sm">Simbol keakraban jalinan kekeluargaan, tali silaturahmi yang tidak mudah putus, serta kelincahan dalam kehidupan bermasyarakat.</p>
+            </div>
+
+            <!-- 6. Kulat Karikit -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="kulat karikit">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kulatkarikit.png" alt="Motif Kulat Karikit" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kulat Karikit</h3>
+                <p class="text-gray-600 text-sm">Terinspirasi dari jamur kecil yang hidup menempel pada batang pohon, melambangkan kemandirian, kekokohan hati, dan kegigihan bertahan hidup.</p>
+            </div>
+            
+            <!-- 7. Ombak Sinapur Karang -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="tradisional" data-nama="ombak sinapur karang">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/ombaksinapurkarang.png" alt="Motif Ombak Sinapur Karang" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Ombak Sinapur Karang</h3>
+                <p class="text-gray-600 text-sm">Menggambarkan ombak yang menghempas buih di batu karang, bermakna keteguhan iman, kekuatan, serta kesabaran tinggi menghadapi cobaan hidup.</p>
+            </div>
+
+            <!-- 8. Bintang Behambur -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="bintang behambur">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/bintangbehambur.png" alt="Motif Bintang Behambur" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Bintang Behambur</h3>
+                <p class="text-gray-600 text-sm">Melambangkan cita-cita yang tinggi, keluasan wawasan ilmu pengetahuan, serta petunjuk arah kebenaran laksana gugusan bintang di langit malam.</p>
+            </div>
+
+            <!-- 9. Naga Balimbur -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="tradisional" data-nama="naga balimbur">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/nagabalimbur.png" alt="Motif Naga Balimbur" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Naga Balimbur</h3>
+                <p class="text-gray-600 text-sm">Menggambarkan naga yang meliuk gembira di sungai, melambangkan kemakmuran, siklus pembersihan diri dari hal negatif, dan kebahagiaan hidup.</p>
+            </div>
+            
+            <!-- 10. Jajumputan -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="jajumputan">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/jajumputan.png" alt="Motif Jajumputan" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Jajumputan</h3>
+                <p class="text-gray-600 text-sm">Berasal dari teknik ikatan jelujur kain tradisional, merepresentasikan ketelitian, kesabaran pengrajin, dan keindahan orisinalitas proses.</p>
+            </div>
+
+            <!-- 11. Turun Dayang -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="tradisional" data-nama="turun dayang">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/turundayang.png" alt="Motif Turun Dayang" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Turun Dayang</h3>
+                <p class="text-gray-600 text-sm">Melambangkan keanggunan, keluhuran budi pekerti wanita Banjar, serta bentuk penghormatan tinggi terhadap entitas kaum perempuan.</p>
+            </div>
+
+            <!-- 12. Kembang Tampuk Manggis -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="kembang tampuk manggis">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kembangtampukmanggis.png" alt="Motif Kembang Tampuk Manggis" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kembang Tampuk Manggis</h3>
+                <p class="text-gray-600 text-sm">Mengambil filosofi kejujuran buah manggis (kelopak luar selaras dengan isinya), melambangkan integritas kesamaan kata dan perbuatan.</p>
+            </div>
+            
+            <!-- 13. Daun Jaruju -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="daun jaruju">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/daunjaruju.png" alt="Motif Daun Jaruju" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Daun Jaruju</h3>
+                <p class="text-gray-600 text-sm">Terinspirasi dari tanaman herbal pesisir yang berduri, dimaknai secara turun-temurun sebagai penolak bala serta simbol pemulihan kesehatan.</p>
+            </div>
+
+            <!-- 14. Kangkung Kaombakan -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="kangkung kaombakan">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kangkungkaombakan.png" alt="Motif Kangkung Kaombakan" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kangkung Kaombakan</h3>
+                <p class="text-gray-600 text-sm">Menggambarkan batang kangkung air menjalar yang kokoh dari terjangan ombak, bermakna fleksibilitas serta kegigihan beradaptasi.</p>
+            </div>
+
+            <!-- 15. Ramak Sahang -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="ramak sahang">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/ramaksahang.png" alt="Motif Ramak Sahang" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Ramak Sahang</h3>
+                <p class="text-gray-600 text-sm">Sahang berarti lada/merica yang hancur berhamburan. Melambangkan totalitas etos kerja yang tinggi, keberanian, dan kebermanfaatan sosial.</p>
+            </div>
+            
+            <!-- 16. Gelombang -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="gelombang">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/gelombang.png" alt="Motif Gelombang" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Gelombang</h3>
+                <p class="text-gray-600 text-sm">Simbol dari dinamika kehidupan riil manusia yang selalu bergerak fluktuatif, naik-turun, namun dituntut untuk tetap maju.</p>
+            </div>
+
+            <!-- 17. Daun Katu -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="daun katu">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/daunkatu.png" alt="Motif Daun Katu" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Daun Katu</h3>
+                <p class="text-gray-600 text-sm">Melambangkan kesuburan, kedamaian sosiologis lingkungan, serta manifestasi jalinan timbal balik yang serasi antara manusia dan alam.</p>
+            </div>
+
+            <!-- 18. Hiris Gagatas -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="hiris gagatas">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/hirisgagatas.png" alt="Motif Hiris Gagatas" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Hiris Gagatas</h3>
+                <p class="text-gray-600 text-sm">Berbentuk potongan kue belah ketupat tradisional (gagatas), dimaknai sebagai ketegasan memegang prinsip hidup dan ketulusan hati.</p>
+            </div>
+            
+            <!-- 19. Turunan Kambang -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="turunan kambang">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/turunankambang.png" alt="Motif Turunan Kambang" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Turunan Kambang</h3>
+                <p class="text-gray-600 text-sm">Melambangkan regenerasi, kelestarian warisan leluhur, serta doa harapan agar keturunan masa depan tumbuh mekar membawa nama baik.</p>
+            </div>
+
+            <!-- 20. Kambang Ombak -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="kambang ombak">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kambangombak.png" alt="Motif Kambang Ombak" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kambang Ombak</h3>
+                <p class="text-gray-600 text-sm">Perpaduan kelopak bunga dan riak air, menyimbolkan fleksibilitas, ketenangan batin, serta kecakapan menyikapi perubahan zaman.</p>
+            </div>
+
+            <!-- 21. Sulur Bakarang -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="sulur bakarang">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/sulurbakarang.png" alt="Motif Sulur Bakarang" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Sulur Bakarang</h3>
+                <p class="text-gray-600 text-sm">Bentuk jalinan tumbuhan merambat yang mengakar kuat, merepresentasikan pertumbuhan berkelanjutan, kekuatan persatuan, dan asas kekeluargaan.</p>
+            </div>
+            
+            <!-- 22. Sulur (DISESUAIKAN) -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="sulur">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/sulur.png" alt="Motif Sulur" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Sulur</h3>
+                <p class="text-gray-600 text-sm">Melambangkan jalinan tali silaturahmi yang terus menyambung tanpa putus, laksana tanaman merambat yang luwes menembus rintangan.</p>
+            </div>
+
+            <!-- 23. Kambang Sulur (DISESUAIKAN) -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="kambang sulur">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kambangsulur.png" alt="Motif Kambang Sulur" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kambang Sulur</h3>
+                <p class="text-gray-600 text-sm">Paduan keindahan kembang banua dan pucuk sulur muda, melambangkan kehidupan sosial yang terus berkembang harmonis dan penuh kedamaian.</p>
+            </div>
+
+            <!-- 24. Ombak Sinapur (DISESUAIKAN) -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="ombak sinapur">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/ombaksinapur.png" alt="Motif Ombak Sinapur" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Ombak Sinapur</h3>
+                <p class="text-gray-600 text-sm">Menampilkan riak gelombang sungai yang dinamis, bermakna kelincahan masyarakat pesisir Banjar dalam berdagang dan mengarungi tantangan ekonomi.</p>
+            </div>
+            
+            <!-- 25. Kambang Sinapur (DISESUAIKAN) -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="kambang sinapur">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kambangsinapur.png" alt="Motif Kambang Sinapur" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kambang Sinapur</h3>
+                <p class="text-gray-600 text-sm">Kreasi motif estetis yang memadukan kelembutan bunga dengan pusaran air, melambangkan kehalusan budi pekerti dalam keseharian berinteraksi.</p>
+            </div>
+
+            <!-- 26. Gelombang Banua (DISESUAIKAN) -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="variasi" data-nama="gelombang banua">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/gelombangbanua.png" alt="Motif Gelombang Banua" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Gelombang Banua</h3>
+                <p class="text-gray-600 text-sm">Representasi visual pasang surut air sungai nadi Banua Kalimantan Selatan, mengajarkan kesiapan mental dalam menghadapi putaran roda kehidupan.</p>
+            </div>
+
+            <!-- 27. Kambang Sari (DISESUAIKAN) -->
+            <div class="motif-card bg-white p-6 rounded-xl shadow-sm border border-amber-100 overflow-hidden transition-all duration-300" data-kategori="alam" data-nama="kambang sari">
+                <div class="w-full h-40 bg-amber-200 rounded-lg overflow-hidden mb-4">
+                    <img src="images/kambangsari.png" alt="Motif Kambang Sari" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-amber-800 mb-2">Kambang Sari</h3>
+                <p class="text-gray-600 text-sm">Menggambarkan inti keindahan sekuntum bunga yang sedang mekar sempurna, melambangkan masa keemasan, kemakmuran, dan kebahagiaan batin.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section Katalog -->
+    <section class="bg-white py-16 border-t border-b border-amber-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-amber-900">Katalog Produk Mitra Pengrajin</h2>
+                <p class="text-gray-600 mt-2">Dukung UMKM lokal Kampung Sasirangan dengan produk premium berkualitas</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="bg-amber-50/50 rounded-xl overflow-hidden border border-amber-100 hover:shadow-md transition">
+                    <div class="h-48 bg-amber-200 overflow-hidden">
+                        <img src="images/produk-kemeja.jpg" alt="Kemeja Sasirangan" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Pakaian Formal</span>
+                        <h4 class="font-bold text-lg text-gray-900 mt-1">Kemeja Formal Premium</h4>
+                        <p class="text-xs text-gray-500">Pengrajin: Kampung Manarap</p>
+                        <p class="text-amber-700 font-bold mt-2">Rp 250.000</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/50 rounded-xl overflow-hidden border border-amber-100 hover:shadow-md transition">
+                    <div class="h-48 bg-amber-200 overflow-hidden">
+                        <img src="images/produk-outer.jpg" alt="Outer Casual" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Pakaian Santai</span>
+                        <h4 class="font-bold text-lg text-gray-900 mt-1">Outer Casual Modern</h4>
+                        <p class="text-xs text-gray-500">Pengrajin: Sanggar Sasirangan</p>
+                        <p class="text-amber-700 font-bold mt-2">Rp 185.000</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/50 rounded-xl overflow-hidden border border-amber-100 hover:shadow-md transition">
+                    <div class="h-48 bg-amber-200 overflow-hidden">
+                        <img src="images/produk-kain.jpg" alt="Kain Lembaran" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Lembaran Kain</span>
+                        <h4 class="font-bold text-lg text-gray-900 mt-1">Kain Katun Polisima 2m</h4>
+                        <p class="text-xs text-gray-500">Pengrajin: Berkat Usaha</p>
+                        <p class="text-amber-700 font-bold mt-2">Rp 120.000</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/50 rounded-xl overflow-hidden border border-amber-100 hover:shadow-md transition">
+                    <div class="h-48 bg-amber-200 overflow-hidden">
+                        <img src="images/produk-kaos.jpg" alt="Kaos Etnik" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Pakaian Santai</span>
+                        <h4 class="font-bold text-lg text-gray-900 mt-1">Kaos Sasirangan Harian</h4>
+                        <p class="text-xs text-gray-500">Pengrajin: Kreasi Pemuda</p>
+                        <p class="text-amber-700 font-bold mt-2">Rp 95.000</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-amber-950 text-amber-200/70 py-8 text-center text-sm">
+        <p>&copy; 2026 Sasi Karsa - Pelestarian Budaya Kalimantan Selatan Berbasis Teknologi Digital.</p>
+    </footer>
+
+    <!-- Logika Interaktivitas JavaScript (SUDAH DIPERBAIKI) -->
+    <script>
+        let currentKategori = 'semua';
+
+        // PERBAIKAN: Menambahkan parameter elemen untuk menghindari bug event global di beberapa browser
+        function filterMotif(kategori, element) {
+            currentKategori = kategori;
+            
+            // Perbarui visual status aktif tombol filter
+            const buttons = document.querySelectorAll('#filterContainer button');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-amber-700', 'text-white', 'active');
+                btn.classList.add('bg-white', 'text-amber-800', 'border', 'border-amber-200');
+            });
+
+            element.classList.remove('bg-white', 'text-amber-800', 'border', 'border-amber-200');
+            element.classList.add('bg-amber-700', 'text-white', 'active');
+
+            eksekusiPencarianDanFilter();
+        }
+
+        // Event Listener untuk Input Kolom Pencarian
+        document.getElementById('searchInput').addEventListener('input', () => {
+            eksekusiPencarianDanFilter();
+        });
+
+        // Penggabungan Logika Filter dan Cari secara Real-time
+        function eksekusiPencarianDanFilter() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.motif-card');
+
+            cards.forEach(card => {
+                const kategoriMatch = (currentKategori === 'semua' || card.dataset.kategori === currentKategori);
+                const searchMatch = card.dataset.nama.toLowerCase().includes(keyword);
+
+                if (kategoriMatch && searchMatch) {
+                    card.style.display = 'block';
+                    setTimeout(() => card.style.opacity = '1', 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

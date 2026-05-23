@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasi Karsa - Pesan Custom Kain</title>
+    <!-- Tailwind CSS v4 Play CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-amber-50/30 text-gray-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-amber-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-wide text-amber-100">Sasi Karsa</a>
+            <div class="space-x-6 font-medium">
+                <a href="index.html" class="hover:text-amber-200 transition">Beranda</a>
+                <a href="pemesanan.html" class="text-amber-200 border-b-2 border-amber-200 pb-1">Pesan Custom</a>
+                <a href="status.html" class="hover:text-amber-200 transition">Cek Status</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-amber-900">Studio Kustomisasi Kain Digital</h1>
+            <p class="text-gray-600 mt-2">Wujudkan kombinasi motif Kain Sasirangan idaman Anda dengan standar pelestarian Society 5.0</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Kolom Kiri: Live Preview & Ringkasan -->
+            <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-amber-100 sticky top-24">
+                <h2 class="text-lg font-bold text-amber-900 mb-4 flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 bg-amber-600 rounded-full"></span> Live Preview Desain Kain
+                </h2>
+                
+                <div id="canvasPreview" class="w-full aspect-[3/4] bg-white rounded-xl border border-amber-200 flex flex-col justify-between overflow-hidden relative shadow-inner transition-colors duration-300">
+                    
+                    <!-- Lapisan Gambar Motif Atas -->
+                    <div id="layerAtas" class="absolute top-0 left-0 w-full h-1/2 transition-all duration-300 opacity-0 z-20">
+                        <img id="imgPreviewAtas" src="" alt="Motif Atas" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Watermark Estetik Tengah -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none z-10">
+                        <span class="text-xs font-bold tracking-widest uppercase">Sasi Karsa Digital Fabric</span>
+                    </div>
+
+                    <!-- Lapisan Gambar Motif Bawah -->
+                    <div id="layerBawah" class="absolute bottom-0 left-0 w-full h-1/2 transition-all duration-300 opacity-0 z-20">
+                        <img id="imgPreviewBawah" src="" alt="Motif Bawah" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Teks Petunjuk Awal -->
+                    <div id="placeholderText" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-black/5 backdrop-blur-xs z-30 transition-opacity duration-300">
+                        <p class="text-sm font-bold text-amber-950">Silakan isi identitas dan pilih rona warna dasar kain terlebih dahulu</p>
+                    </div>
+                </div>
+
+                <!-- Box Ringkasan Real-time -->
+                <div class="mt-4 p-4 bg-amber-50/60 rounded-xl text-xs text-amber-950 border border-amber-100/50">
+                    <p class="font-bold text-sm text-amber-900 mb-1">Konfigurasi Desain & Estimasi Biaya:</p>
+                    <ul class="list-disc list-inside space-y-1 text-gray-600 font-medium" id="summaryList">
+                        <li>Nama Pemesan: -</li>
+                        <li>Jenis Komoditas: Kain Lembaran Premium (2 Meter)</li>
+                        <li>Rona Dasar: -</li>
+                        <li>Motif Bagian Atas: -</li>
+                        <li>Motif Bagian Bawah: -</li>
+                        <li><strong>Estimasi Harga:</strong> -</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Form Pemesanan -->
+            <div class="lg:col-span-7 bg-white p-8 rounded-2xl shadow-sm border border-amber-100">
+                <form id="customOrderForm" class="space-y-6">
+                    
+                    <!-- 1. Nama Pemesan -->
+                    <div>
+                        <label for="namaPemesan" class="block text-sm font-bold text-gray-700 mb-2">1. Identitas Pemesan</label>
+                        <input type="text" id="namaPemesan" placeholder="Masukkan nama lengkap Anda..." class="w-full px-4 py-2.5 rounded-xl border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white shadow-xs font-medium" required>
+                    </div>
+
+                    <!-- 2. Rona Warna Dasar -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">2. Pilih Warna Dasar Rona Kain</label>
+                        <div class="flex gap-3 flex-wrap">
+                            <label class="flex items-center gap-2 border border-amber-200 px-4 py-2 rounded-xl cursor-pointer hover:bg-amber-50 transition">
+                                <input type="radio" name="warnaDasar" value="Kuning Kunyit" data-color="bg-amber-200" class="text-amber-600 focus:ring-amber-500" required>
+                                <span class="w-4 h-4 rounded-full bg-amber-400 inline-block"></span>
+                                <span class="text-sm font-medium">Kuning Kunyit</span>
+                            </label>
+                            <label class="flex items-center gap-2 border border-amber-200 px-4 py-2 rounded-xl cursor-pointer hover:bg-amber-50 transition">
+                                <input type="radio" name="warnaDasar" value="Merah Marun" data-color="bg-red-800/40" class="text-amber-600 focus:ring-amber-500">
+                                <span class="w-4 h-4 rounded-full bg-red-800 inline-block"></span>
+                                <span class="text-sm font-medium">Merah Marun</span>
+                            </label>
+                            <label class="flex items-center gap-2 border border-amber-200 px-4 py-2 rounded-xl cursor-pointer hover:bg-amber-50 transition">
+                                <input type="radio" name="warnaDasar" value="Hijau Daun" data-color="bg-emerald-600/30" class="text-amber-600 focus:ring-amber-500">
+                                <span class="w-4 h-4 rounded-full bg-emerald-600 inline-block"></span>
+                                <span class="text-sm font-medium">Hijau Daun</span>
+                            </label>
+                            <label class="flex items-center gap-2 border border-amber-200 px-4 py-2 rounded-xl cursor-pointer hover:bg-amber-50 transition">
+                                <input type="radio" name="warnaDasar" value="Biru Indigo" data-color="bg-blue-700/30" class="text-amber-600 focus:ring-amber-500">
+                                <span class="w-4 h-4 rounded-full bg-blue-700 inline-block"></span>
+                                <span class="text-sm font-medium">Biru Indigo</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 3. Pilihan Motif Atas -->
+                    <div class="border-t border-amber-100 pt-4">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">3. Konfigurasi Motif Bagian Atas Kain</label>
+                        <select id="motifAtas" class="w-full px-4 py-2.5 rounded-xl border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white shadow-xs">
+                            <option value="" selected>-- Tidak Pakai Motif Atas --</option>
+                            <option value="gigiharuan">Gigi Haruan</option>
+                            <option value="bayamraja">Bayam Raja</option>
+                            <option value="kambangsakaki">Kambang Sakaki</option>
+                            <option value="hirispudak">Hiris Pudak</option>
+                            <option value="kembangkacang">Kembang Kacang</option>
+                            <option value="kulatkarikit">Kulat Karikit</option>
+                            <option value="ombaksinapurkarang">Ombak Sinapur Karang</option>
+                            <option value="bintangbehambur">Bintang Behambur</option>
+                            <option value="nagabalimbur">Naga Balimbur</option>
+                            <option value="jajumputan">Jajumputan</option>
+                            <option value="turundayang">Turun Dayang</option>
+                            <option value="kembangtampukmanggis">Kembang Tampuk Manggis</option>
+                            <option value="daunjaruju">Daun Jaruju</option>
+                            <option value="kangkungkaombakan">Kangkung Kaombakan</option>
+                            <option value="ramaksahang">Ramak Sahang</option>
+                            <option value="gelombang">Gelombang</option>
+                            <option value="daunkatu">Daun Katu</option>
+                            <option value="hirisgagatas">Hiris Gagatas</option>
+                            <option value="turunankambang">Turunan Kambang</option>
+                            <option value="kambangombak">Kambang Ombak</option>
+                            <option value="sulurbakarang">Sulur Bakarang</option>
+                            <option value="sulur">Sulur</option>
+                            <option value="kambangsulur">Kambang Sulur</option>
+                            <option value="ombaksinapur">Ombak Sinapur</option>
+                            <option value="kambangsinapur">Kambang Sinapur</option>
+                            <option value="gelombangbanua">Gelombang Banua</option>
+                            <option value="kambangsari">Kambang Sari</option>
+                        </select>
+                    </div>
+
+                    <!-- 4. Pilihan Motif Bawah -->
+                    <div class="border-t border-amber-100 pt-4">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">4. Konfigurasi Motif Bagian Bawah Kain</label>
+                        <select id="motifBawah" class="w-full px-4 py-2.5 rounded-xl border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white shadow-xs">
+                            <option value="" selected>-- Tidak Pakai Motif Bawah --</option>
+                            <option value="gigiharuan">Gigi Haruan</option>
+                            <option value="bayamraja">Bayam Raja</option>
+                            <option value="kambangsakaki">Kambang Sakaki</option>
+                            <option value="hirispudak">Hiris Pudak</option>
+                            <option value="kembangkacang">Kembang Kacang</option>
+                            <option value="kulatkarikit">Kulat Karikit</option>
+                            <option value="ombaksinapurkarang">Ombak Sinapur Karang</option>
+                            <option value="bintangbehambur">Bintang Behambur</option>
+                            <option value="nagabalimbur">Naga Balimbur</option>
+                            <option value="jajumputan">Jajumputan</option>
+                            <option value="turundayang">Turun Dayang</option>
+                            <option value="kembangtampukmanggis">Kembang Tampuk Manggis</option>
+                            <option value="daunjaruju">Daun Jaruju</option>
+                            <option value="kangkungkaombakan">Kangkung Kaombakan</option>
+                            <option value="ramaksahang">Ramak Sahang</option>
+                            <option value="gelombang">Gelombang</option>
+                            <option value="daunkatu">Daun Katu</option>
+                            <option value="hirisgagatas">Hiris Gagatas</option>
+                            <option value="turunankambang">Turunan Kambang</option>
+                            <option value="kambangombak">Kambang Ombak</option>
+                            <option value="sulurbakarang">Sulur Bakarang</option>
+                            <option value="sulur">Sulur</option>
+                            <option value="kambangsulur">Kambang Sulur</option>
+                            <option value="ombaksinapur">Ombak Sinapur</option>
+                            <option value="kambangsinapur">Kambang Sinapur</option>
+                            <option value="gelombangbanua">Gelombang Banua</option>
+                            <option value="kambangsari">Kambang Sari</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4 border-t border-amber-100">
+                        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition transform hover:-translate-y-0.5 cursor-pointer">
+                            Simpan Desain Kain & Ajukan Pemesanan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-amber-950 text-amber-200/70 py-6 text-center text-sm mt-20">
+        <p>&copy; 2026 Sasi Karsa - Pelestarian Budaya Kalimantan Selatan Berbasis Teknologi Digital.</p>
+    </footer>
+
+    <!-- Logika Interaktivitas Form Kustomisasi Kain -->
+    <script>
+        const namaPemesan = document.getElementById('namaPemesan');
+        const motifAtasInput = document.getElementById('motifAtas');
+        const motifBawahInput = document.getElementById('motifBawah');
+        
+        const canvasPreview = document.getElementById('canvasPreview');
+        const layerAtas = document.getElementById('layerAtas');
+        const layerBawah = document.getElementById('layerBawah');
+        const imgPreviewAtas = document.getElementById('imgPreviewAtas');
+        const imgPreviewBawah = document.getElementById('imgPreviewBawah');
+        const placeholderText = document.getElementById('placeholderText');
+        const summaryList = document.getElementById('summaryList');
+
+        // Event Listener Sinkronisasi Nama Pemesan secara Real-time
+        namaPemesan.addEventListener('input', updateSummary);
+
+        // Event Handler Perubahan Gambar Layer ATAS
+        motifAtasInput.addEventListener('change', function() {
+            if (this.value) {
+                imgPreviewAtas.src = `previewa/${this.value}.png`;
+                layerAtas.classList.remove('opacity-0');
+                layerAtas.classList.add('opacity-100');
+            } else {
+                layerAtas.classList.remove('opacity-100');
+                layerAtas.classList.add('opacity-0');
+            }
+            updateSummary();
+        });
+
+        // Event Handler Perubahan Gambar Layer BAWAH
+        motifBawahInput.addEventListener('change', function() {
+            if (this.value) {
+                imgPreviewBawah.src = `previewb/${this.value}.png`;
+                layerBawah.classList.remove('opacity-0');
+                layerBawah.classList.add('opacity-100');
+            } else {
+                layerBawah.classList.remove('opacity-100');
+                layerBawah.classList.add('opacity-0');
+            }
+            updateSummary();
+        });
+
+        // Event Handler Dinamisasi Rona Warna Latar Belakang Preview
+        document.getElementsByName('warnaDasar').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const targetColorClass = this.getAttribute('data-color');
+                
+                canvasPreview.className = "w-full aspect-[3/4] rounded-xl border border-amber-200 flex flex-col justify-between overflow-hidden relative shadow-inner transition-colors duration-300 " + targetColorClass;
+                placeholderText.classList.add('opacity-0', 'pointer-events-none');
+                updateSummary();
+            });
+        });
+
+        // Fungsi Sinkronisasi Ringkasan & Kalkulasi Harga Dinamis
+        function updateSummary() {
+            const namaText = namaPemesan.value.trim() || '-';
+            const warnaRadio = document.querySelector('input[name="warnaDasar"]:checked')?.value || '-';
+            
+            const mAtasText = motifAtasInput.value ? motifAtasInput.options[motifAtasInput.selectedIndex].text : '-';
+            const mBawahText = motifBawahInput.value ? motifBawahInput.options[motifBawahInput.selectedIndex].text : '-';
+
+            // --- LOGIKA KALKULASI HARGA ---
+            let jumlahMotifTerpilih = 0;
+            if (motifAtasInput.value) jumlahMotifTerpilih++;
+            if (motifBawahInput.value) jumlahMotifTerpilih++;
+
+            let hargaTeks = '-';
+            if (jumlahMotifTerpilih === 1) {
+                hargaTeks = '<span class="text-amber-700 font-extrabold">Rp 140.000</span>';
+            } else if (jumlahMotifTerpilih === 2) {
+                hargaTeks = '<span class="text-amber-700 font-extrabold">Rp 150.000</span> (Paket 2 Motif)';
+            }
+
+            summaryList.innerHTML = `
+                <li><strong>Nama Pemesan:</strong> ${namaText}</li>
+                <li><strong>Jenis Komoditas:</strong> Kain Lembaran Premium (2 Meter)</li>
+                <li><strong>Rona Dasar:</strong> ${warnaRadio}</li>
+                <li><strong>Motif Bagian Atas:</strong> ${mAtasText}</li>
+                <li><strong>Motif Bagian Bawah:</strong> ${mBawahText}</li>
+                <li><strong>Estimasi Harga:</strong> ${hargaTeks}</li>
+            `;
+        }
+
+        // Form Submit: Menyimpan data ke dalam array localStorage tanpa menghapus yang lama
+        document.getElementById('customOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validasi: Minimal harus memilih salah satu motif
+            if (!motifAtasInput.value && !motifBawahInput.value) {
+                alert('Mohon pilih minimal satu motif (Atas atau Bawah) untuk mengirimkan pesanan kustom.');
+                return;
+            }
+
+            const warnaRadio = document.querySelector('input[name="warnaDasar"]:checked');
+
+            // 1. Membuat objek data pesanan baru (Lengkap dengan data Text dan Value untuk preview status)
+            const pesananBaru = {
+                idPesanan: "SK-" + Math.floor(100000 + Math.random() * 900000),
+                nama: namaPemesan.value.trim(),
+                rona: warnaRadio ? warnaRadio.value : '-',
+                colorClass: warnaRadio ? warnaRadio.getAttribute('data-color') : 'bg-white',
+                
+                motifAtasText: motifAtasInput.value ? motifAtasInput.options[motifAtasInput.selectedIndex].text : 'Tidak Pakai',
+                motifAtasValue: motifAtasInput.value ? motifAtasInput.value : '',
+                
+                motifBawahText: motifBawahInput.value ? motifBawahInput.options[motifBawahInput.selectedIndex].text : 'Tidak Pakai',
+                motifBawahValue: motifBawahInput.value ? motifBawahInput.value : '',
+                
+                tanggal: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+            };
+
+            let jumlahMotif = 0;
+            if (motifAtasInput.value) jumlahMotif++;
+            if (motifBawahInput.value) jumlahMotif++;
+            pesananBaru.harga = jumlahMotif === 2 ? "Rp 150.000" : "Rp 140.000";
+
+            // 2. Ambil daftar lama di localStorage jika ada, jika belum ada buat array kosong []
+            let daftarPesanan = JSON.parse(localStorage.getItem('daftarPesananSasiKarsa')) || [];
+            
+            // 3. Masukkan pesanan baru ke baris paling atas daftar menggunakan unshift
+            daftarPesanan.unshift(pesananBaru);
+
+            // 4. Simpan kembali array yang sudah diperbarui ke localStorage
+            localStorage.setItem('daftarPesananSasiKarsa', JSON.stringify(daftarPesanan));
+
+            alert(`Konfigurasi kain Sasi Karsa atas nama "${pesananBaru.nama}" berhasil disimpan! Anda akan dialihkan ke halaman pelacakan status.`);
+            
+            // Alihkan langsung ke halaman status
+            window.location.href = 'status.html';
+        });
+    </script>
+</body>
+</html>
